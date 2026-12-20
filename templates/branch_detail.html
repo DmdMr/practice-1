@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ branch.name }} — Лапки рядом{% endblock %}
+
+{% block content %}
+  <a href="{{ url_for('branches_list') }}" class="back-link">← Ко всем приютам</a>
+
+  <div class="detail">
+    <div class="detail__media">
+      {% if branch.photo %}
+        <img src="{{ url_for('static', filename='uploads/' + branch.photo) }}" alt="{{ branch.name }}">
+      {% else %}
+        <div class="card__placeholder card__placeholder--lg">{{ branch.city }}</div>
+      {% endif %}
+    </div>
+    <div class="detail__info">
+      <span class="badge badge--warm">{{ branch.city }}</span>
+      <h1>{{ branch.name }}</h1>
+      <p class="detail__desc">{{ branch.description or 'Филиал помощи животным.' }}</p>
+      <div class="branch-box">
+        <p><strong>Адрес:</strong> {{ format_address(branch) }}</p>
+        <p><strong>Телефон:</strong> {{ branch.phone }}</p>
+        <p><strong>Часы работы:</strong> {{ branch.work_hours }}</p>
+        <p><a href="{{ osm_search_url(branch) }}" target="_blank" rel="noopener">Открыть в OpenStreetMap ↗</a></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>Адрес на карте (OpenStreetMap)</h2>
+    <div class="map-wrap">
+      <iframe
+        title="Карта приюта"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=37.35%2C55.55%2C37.90%2C55.95&layer=mapnik"
+      ></iframe>
+    </div>
+    <p class="muted hint">Поиск по адресу: <code>{{ branch.city }}, {{ format_address(branch) }}</code>. Для точного маркера можно открыть ссылку OSM выше.</p>
+  </section>
+
+  <h2 class="section-title">Животные в этом приюте ({{ animals|length }})</h2>
+  {% if animals %}
+    <div class="grid">
+      {% for a in animals %}
+        <article class="card">
+          <div class="card__img-wrap">
+            {% if a.photo %}
+              <img src="{{ url_for('static', filename='uploads/' + a.photo) }}" alt="{{ a.name }}">
+            {% else %}
+              <div class="card__placeholder">{{ a.species_label }}</div>
+            {% endif %}
+          </div>
+          <div class="card__body">
+            <span class="badge">{{ a.species_label }}</span>
+            <h3>{{ a.name }}</h3>
+            <p class="card__desc">{{ a.description }}</p>
+            <a href="{{ url_for('animal_detail', animal_id=a.id) }}" class="btn btn--full">Подробнее</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">В этом приюте пока нет активных карточек животных.</p>
+  {% endif %}
+{% endblock %}

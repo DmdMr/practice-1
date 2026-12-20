@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Каталог — Лапки рядом{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Они очень ждут дом</h1>
+    <p>Выберите город — и список приютов сразу покажет филиалы именно этого города.</p>
+  </section>
+
+  <form method="get" action="{{ url_for('index') }}" class="filters" id="catalog-filters">
+    <select name="city" id="filter-city" aria-label="Город">
+      <option value="">Все города России</option>
+      {% for c in cities %}
+        <option value="{{ c }}" {% if c == selected_city %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="branch_id" id="filter-branch" aria-label="Приют">
+      <option value="">Все приюты</option>
+      {% for b in branches %}
+        <option value="{{ b.id }}" {% if b.id|string == selected_branch_id %}selected{% endif %}>
+          {{ b.name }} ({{ b.city }})
+        </option>
+      {% endfor %}
+    </select>
+
+    <select name="species" aria-label="Вид животного">
+      <option value="">Все виды</option>
+      {% for sp in species_options %}
+        <option value="{{ sp.species }}" {% if sp.species == selected_species %}selected{% endif %}>
+          {{ sp.species_label }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <button type="submit" class="btn">Найти</button>
+    <a href="{{ url_for('index') }}" class="btn btn--ghost">Сбросить</a>
+  </form>
+
+  {% if animals %}
+    <div class="grid">
+      {% for a in animals %}
+        <article class="card">
+          <div class="card__img-wrap">
+            {% if a.photo %}
+              <img src="{{ url_for('static', filename='uploads/' + a.photo) }}" alt="{{ a.name }}">
+            {% else %}
+              <div class="card__placeholder">{{ a.species_label }}</div>
+            {% endif %}
+          </div>
+          <div class="card__body">
+            <span class="badge">{{ a.species_label }}</span>
+            <h2>{{ a.name }}</h2>
+            <p class="muted">{{ a.branch_name }} · {{ a.city }}</p>
+            <p class="card__desc">{{ a.description }}</p>
+            <a href="{{ url_for('animal_detail', animal_id=a.id) }}" class="btn btn--full">Где забрать</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">По выбранным фильтрам пока никого нет.</p>
+  {% endif %}
+{% endblock %}

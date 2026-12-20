@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Лапки рядом — приюты животных{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="{{ url_for('index') }}">🐾 Лапки рядом</a>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}">Каталог</a>
+        <a href="{{ url_for('branches_list') }}">Приюты</a>
+        {% if session.get('admin_logged_in') %}
+          <a href="{{ url_for('admin') }}">Админка</a>
+          <form action="{{ url_for('logout') }}" method="post" class="inline-form">
+            <button type="submit" class="btn btn--ghost btn--small">Выйти</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn--small">Вход для админа</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert--{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>Лапки рядом — каталог подопечных приютов, конных дворов и центров помощи по России.</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

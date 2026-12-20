@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Вход администратора{% endblock %}
+
+{% block content %}
+  <form method="post" class="auth-form">
+    <h1>Вход для администратора</h1>
+    <label>Логин <input type="text" name="username" required></label>
+    <label>Пароль <input type="password" name="password" required></label>
+    <button type="submit" class="btn btn--full">Войти</button>
+    <p class="muted hint">По умолчанию: <code>admin</code> / <code>admin123</code></p>
+  </form>
+{% endblock %}

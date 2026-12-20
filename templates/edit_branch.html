@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Редактировать {{ branch.name }}{% endblock %}
+
+{% block content %}
+  <a href="{{ url_for('admin') }}" class="back-link">← Назад в админку</a>
+  <section class="panel">
+    <h1>Редактировать приют: {{ branch.name }}</h1>
+    <form method="post" enctype="multipart/form-data" class="form-grid">
+      <label>Название * <input type="text" name="branch_name" value="{{ branch.name }}" required></label>
+      <label>
+        Город *
+        <select name="city">
+          {% for c in cities %}
+            <option value="{{ c }}" {% if c == branch.city %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Или свой город <input type="text" name="custom_city" placeholder="Если нет в списке"></label>
+      <label>Улица * <input type="text" name="street" value="{{ branch.street }}" required></label>
+      <label>Дом * <input type="text" name="house" value="{{ branch.house }}" required></label>
+      <label>Квартира / офис <input type="text" name="apartment" value="{{ branch.apartment }}"></label>
+      <label>Телефон * <input type="text" name="phone" value="{{ branch.phone }}" required></label>
+      <label>Часы работы * <input type="text" name="work_hours" value="{{ branch.work_hours }}" required></label>
+      <label>Новое фото <input type="file" name="branch_photo" accept=".png,.jpg,.jpeg,.webp"></label>
+      <label class="form-grid__full">Описание <textarea name="branch_description" rows="2">{{ branch.description }}</textarea></label>
+      <div class="form-grid__full"><button type="submit" class="btn">Сохранить приют</button></div>
+    </form>
+  </section>
+{% endblock %}

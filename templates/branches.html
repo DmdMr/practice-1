@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Приюты — Лапки рядом{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Приюты и центры помощи</h1>
+    <p>Посмотрите время работы, адрес, фото и подопечных каждого филиала.</p>
+  </section>
+
+  <form method="get" action="{{ url_for('branches_list') }}" class="filters filters--compact">
+    <select name="city" aria-label="Город">
+      <option value="">Все города России</option>
+      {% for c in cities %}
+        <option value="{{ c }}" {% if c == selected_city %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn">Показать</button>
+    <a href="{{ url_for('branches_list') }}" class="btn btn--ghost">Сбросить</a>
+  </form>
+
+  <div class="grid">
+    {% for b in branches %}
+      <article class="card">
+        <div class="card__img-wrap">
+          {% if b.photo %}
+            <img src="{{ url_for('static', filename='uploads/' + b.photo) }}" alt="{{ b.name }}">
+          {% else %}
+            <div class="card__placeholder">{{ b.city }}</div>
+          {% endif %}
+        </div>
+        <div class="card__body">
+          <span class="badge badge--warm">{{ b.city }} · {{ b.animal_count }} пит.</span>
+          <h2>{{ b.name }}</h2>
+          <p class="muted">{{ format_address(b) }}</p>
+          <p class="card__desc"><strong>Часы:</strong> {{ b.work_hours }}<br><strong>Тел.:</strong> {{ b.phone }}</p>
+          <a href="{{ url_for('branch_detail', branch_id=b.id) }}" class="btn btn--full">Открыть приют</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}

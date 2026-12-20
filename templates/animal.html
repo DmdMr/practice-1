@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ animal.name }} — Лапки рядом{% endblock %}
+
+{% block content %}
+  <a href="{{ url_for('index') }}" class="back-link">← Назад к каталогу</a>
+
+  <div class="detail">
+    <div class="detail__media">
+      {% if animal.photo %}
+        <img src="{{ url_for('static', filename='uploads/' + animal.photo) }}" alt="{{ animal.name }}">
+      {% else %}
+        <div class="card__placeholder card__placeholder--lg">{{ animal.species_label }}</div>
+      {% endif %}
+    </div>
+
+    <div class="detail__info">
+      <span class="badge">{{ animal.species_label }}</span>
+      <h1>{{ animal.name }}</h1>
+      <p class="muted">Возраст: {{ animal.age_months }} мес. · Пол: {{ animal.gender }}</p>
+      <p class="detail__desc">{{ animal.description }}</p>
+
+      <div class="branch-box">
+        <h2>Где можно забрать</h2>
+        <p><strong>Приют:</strong> <a href="{{ url_for('branch_detail', branch_id=animal.branch_id) }}">{{ animal.branch_name }}</a></p>
+        <p><strong>Город:</strong> {{ animal.city }}</p>
+        <p><strong>Адрес:</strong> {{ format_address(animal) }}</p>
+        <p><strong>Телефон:</strong> {{ animal.phone }}</p>
+        <p><strong>Часы работы:</strong> {{ animal.work_hours }}</p>
+      </div>
+    </div>
+  </div>
+
+  {% if animal.status == 'available' %}
+    <section class="panel">
+      <h2>Хочу забрать / записаться на встречу</h2>
+      <form method="post" class="form-grid">
+        <label>Ваше имя * <input type="text" name="full_name" required></label>
+        <label>Телефон * <input type="tel" name="phone" placeholder="+7 (999) 000-00-00" required></label>
+        <label>Электронная почта <input type="email" name="email" placeholder="name@example.com"></label>
+        <label>
+          Как удобнее связаться
+          <select name="preferred_contact">
+            <option value="Телефон">Телефон</option>
+            <option value="Telegram / мессенджер">Telegram / мессенджер</option>
+            <option value="Email">Email</option>
+          </select>
+        </label>
+        <label class="form-grid__full">
+          Комментарий (опыт с животными, удобный день)
+          <textarea name="comment" rows="3"></textarea>
+        </label>
+        <div class="form-grid__full">
+          <button type="submit" class="btn">Отправить заявку</button>
+        </div>
+      </form>
+    </section>
+  {% else %}
+    <div class="panel"><p class="muted">Этот питомец уже в архиве (нашёл дом).</p></div>
+  {% endif %}
+{% endblock %}

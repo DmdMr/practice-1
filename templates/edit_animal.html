@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Редактировать {{ animal.name }}{% endblock %}
+
+{% block content %}
+  <a href="{{ url_for('admin') }}" class="back-link">← Назад в админку</a>
+  <section class="panel">
+    <h1>Редактировать животное: {{ animal.name }}</h1>
+    <form method="post" enctype="multipart/form-data" class="form-grid">
+      <label>Кличка * <input type="text" name="name" value="{{ animal.name }}" required></label>
+      <label>
+        Вид *
+        <select name="species">
+          {% for key, label in species_choices %}
+            <option value="{{ key }}" {% if key == animal.species %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Свой вид <input type="text" name="custom_species" placeholder="Если нужно переопределить"></label>
+      <label>
+        Приют *
+        <select name="branch_id" required>
+          {% for b in branches %}
+            <option value="{{ b.id }}" {% if b.id == animal.branch_id %}selected{% endif %}>{{ b.city }} — {{ b.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Возраст (мес.) <input type="number" name="age_months" min="0" max="400" value="{{ animal.age_months }}"></label>
+      <label>Пол <input type="text" name="gender" value="{{ animal.gender }}"></label>
+      <label>
+        Статус
+        <select name="status">
+          <option value="available" {% if animal.status == 'available' %}selected{% endif %}>В каталоге</option>
+          <option value="adopted" {% if animal.status == 'adopted' %}selected{% endif %}>В архиве (нашёл дом)</option>
+        </select>
+      </label>
+      <label>Новое фото <input type="file" name="photo" accept=".png,.jpg,.jpeg,.webp"></label>
+      <label class="form-grid__full">Описание * <textarea name="description" rows="3" required>{{ animal.description }}</textarea></label>
+      <div class="form-grid__full"><button type="submit" class="btn">Сохранить изменения</button></div>
+    </form>
+  </section>
+{% endblock %}
